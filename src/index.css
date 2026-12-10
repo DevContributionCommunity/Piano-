@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.piano-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Crisp Studio Felt Strip */
+.studio-felt-rail {
+  background: linear-gradient(180deg, #4b0f19 0%, #881b2d 55%, #3d0b13 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.55);
+}
+
+/* Clean, Luminous Studio Ivory White Key */
+.studio-white-key {
+  background: linear-gradient(
+    180deg,
+    #ebebeb 0%,
+    #ffffff 5%,
+    #fcfbfa 78%,
+    #efede8 92%,
+    #d6d2c9 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset -1px 0 0 rgba(0, 0, 0, 0.08),
+    inset 0 -5px 0 0 #ccc7bc,
+    0 3px 5px rgba(0, 0, 0, 0.28);
+  transition: transform 25ms ease-out, box-shadow 25ms ease-out, background 40ms ease;
+}
+
+.studio-white-key.is-pressed {
+  background: linear-gradient(
+    180deg,
+    #e2dfd8 0%,
+    #f6f4ef 10%,
+    #f3efe6 82%,
+    #ddd6c6 100%
+  );
+  transform: translateY(3px) scaleY(0.994);
+  transform-origin: top center;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset -1px 0 0 rgba(0, 0, 0, 0.14),
+    inset 0 6px 10px -4px rgba(0, 0, 0, 0.22),
+    inset 0 -2px 0 0 #b8b1a3,
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+.studio-white-key.is-sustained:not(.is-pressed) {
+  background: linear-gradient(
+    180deg,
+    #ece8dc 0%,
+    #fbf8ef 8%,
+    #f9f3e2 84%,
+    #e0d6be 100%
+  );
+}
+
+/* Crisp Sculpted Satin Ebony Black Key */
+.studio-black-key {
+  background: linear-gradient(
+    180deg,
+    #2b2d33 0%,
+    #1d1f24 12%,
+    #141519 76%,
+    #2c2f37 86%,
+    #0c0d10 100%
+  );
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.14),
+    inset -1px 0 0 rgba(0, 0, 0, 0.75),
+    inset 0 -7px 3px rgba(0, 0, 0, 0.7),
+    2px 6px 10px rgba(0, 0, 0, 0.52),
+    -1px 4px 6px rgba(0, 0, 0, 0.35);
+  transition: transform 22ms ease-out, box-shadow 22ms ease-out;
+}
+
+.studio-black-key.is-pressed {
+  background: linear-gradient(
+    180deg,
+    #22242a 0%,
+    #16181c 16%,
+    #0e0f12 82%,
+    #202228 100%
+  );
+  transform: translateY(3px) scaleY(0.99);
+  transform-origin: top center;
+  box-shadow:
+    inset 1px 0 0 rgba(255, 255, 255, 0.08),
+    inset -1px 0 0 rgba(0, 0, 0, 0.8),
+    inset 0 -3px 2px rgba(0, 0, 0, 0.8),
+    1px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

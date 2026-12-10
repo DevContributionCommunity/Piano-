@@ -1,0 +1,6 @@
+{
+  "name": "Atelier 88 — Studio Grand Piano",
+  "description": "A tactile, multi-touch 88-key studio piano with acoustic harmonic synthesis, convolution hall reverb, glissando response, and mobile landscape optimization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
